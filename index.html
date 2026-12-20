@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>dropincome · Help flood survivors — donate BTC, ETH or USDT</title>
+  <meta name="description" content="When the water rises, we rise together. dropincome turns crypto donations into direct help for people hit by floods, poverty and displacement.">
+  <meta name="theme-color" content="#071a2e">
+  <link rel="canonical" href="https://dropincome.github.io/website/">
+
+  <!-- Open Graph / social preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="dropincome">
+  <meta property="og:title" content="dropincome · Help flood survivors">
+  <meta property="og:description" content="When the water rises, we rise together. Donate BTC, ETH or USDT and help families hit by floods and poverty.">
+  <meta property="og:url" content="https://dropincome.github.io/website/">
+  <meta property="og:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Hurricane_Sandy_Flooding_Avenue_C_2012.JPG/1920px-Hurricane_Sandy_Flooding_Avenue_C_2012.JPG">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@onionvuln">
+  <meta name="twitter:creator" content="@onionvuln">
+  <meta name="twitter:title" content="dropincome · Help flood survivors">
+  <meta name="twitter:description" content="When the water rises, we rise together. Donate BTC, ETH or USDT. #FloodRelief #DropIncome">
+  <meta name="twitter:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Hurricane_Sandy_Flooding_Avenue_C_2012.JPG/1920px-Hurricane_Sandy_Flooding_Avenue_C_2012.JPG">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💧</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #071a2e;
+      --navy-2: #0b2740;
+      --ink: #10233a;
+      --muted: #4a617a;
+      --paper: #f6f9fc;
+      --white: #fff;
+      --sky: #38bdf8;
+      --teal: #0ea5e9;
+      --amber: #f5a524;
+      --amber-ink: #2a1700;
+      --line: #dbe7f1;
+      --green: #4ade80;
+      --radius: 18px;
+      --shadow: 0 24px 60px -28px rgba(7, 26, 46, .35);
+      --serif: "Fraunces", Georgia, "Times New Roman", serif;
+      --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; margin: 0 0 .5em; letter-spacing: -.01em; }
+    p { margin: 0 0 1em; }
+    ::selection { background: var(--sky); color: var(--navy); }
+
+    .container { width: min(1120px, 100% - 40px); margin-inline: auto; }
+    .section { padding: clamp(64px, 9vw, 112px) 0; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 600; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--teal); margin-bottom: 18px;
+    }
+    .eyebrow::before { content: ""; width: 22px; height: 2px; background: currentColor; border-radius: 2px; }
+
+    /* ---------- Header ---------- */
+    .site-header {
+      position: fixed; inset: 0 0 auto; z-index: 50;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px clamp(16px, 4vw, 36px);
+      color: #fff;
+      background: rgba(7, 26, 46, .5);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, .08);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; text-decoration: none; letter-spacing: -.01em; }
+    .brand .drop { font-size: 22px; }
+    .brand span { font-family: var(--serif); font-size: 20px; font-weight: 700; }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .views-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: #eaf4ff; background: rgba(255, 255, 255, .09);
+      border: 1px solid rgba(255, 255, 255, .16);
+      white-space: nowrap;
+    }
+    .views-pill .dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--green);
+      box-shadow: 0 0 0 0 rgba(74, 222, 128, .55);
+      animation: pulse 2.4s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, .55); }
+      70% { box-shadow: 0 0 0 9px rgba(74, 222, 128, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 14px 24px; border-radius: 999px; border: 1px solid transparent;
+      font: 600 15.5px/1 var(--sans); text-decoration: none; cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease, border-color .15s ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: translateY(1px) scale(.99); }
+    .btn--amber { background: var(--amber); color: var(--amber-ink); box-shadow: 0 12px 30px -12px rgba(245, 165, 36, .7); }
+    .btn--amber:hover { background: #ffb43c; box-shadow: 0 16px 36px -12px rgba(245, 165, 36, .85); }
+    .btn--ghost { color: #fff; border-color: rgba(255, 255, 255, .35); background: rgba(255, 255, 255, .06); }
+    .btn--ghost:hover { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .6); }
+    .btn--dark { background: var(--ink); color: #fff; }
+    .btn--dark:hover { background: var(--navy-2); }
+    .btn--small { padding: 10px 16px; font-size: 14px; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative; display: grid; align-items: end;
+      min-height: 94svh; padding: 120px 0 0;
+      color: #fff; background: var(--navy); overflow: hidden; isolation: isolate;
+    }
+    .hero__media { position: absolute; inset: 0; z-index: -1; }
+    .hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: center 62%; }
+    .hero__media::after {
+      content: ""; position: absolute; inset: 0;
+      background:
+        linear-gradient(180deg, rgba(7, 26, 46, .62) 0%, rgba(7, 26, 46, .25) 38%, rgba(7, 26, 46, .58) 72%, rgba(7, 26, 46, .94) 100%);
+    }
+    .hero__inner { width: min(1120px, 100% - 40px); margin-inline: auto; padding-bottom: clamp(90px, 14vw, 150px); }
+    .hero h1 {
+      font-size: clamp(2.5rem, 7.2vw, 4.9rem);
+      font-weight: 700; max-width: 13ch; margin-bottom: .35em;
+      text-wrap: balance; text-shadow: 0 2px 40px rgba(0, 0, 0, .25);
+    }
+    .hero p.lede {
+      max-width: 54ch; font-size: clamp(1rem, 2.1vw, 1.22rem);
+      color: rgba(255, 255, 255, .88); margin-bottom: 1.6em;
+    }
+    .hero .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+    .hero .coins-line { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; font-size: 13.5px; letter-spacing: .06em; text-transform: uppercase; color: rgba(255, 255, 255, .72); }
+    .hero .coins-line b { color: #fff; font-weight: 600; }
+
+    /* ---------- Wave divider ---------- */
+    .wave { position: absolute; left: 0; right: 0; bottom: -1px; line-height: 0; }
+    .wave svg { display: block; width: 100%; height: clamp(40px, 6vw, 90px); }
+
+    /* ---------- Sections ---------- */
+    .section-head { max-width: 720px; margin-bottom: clamp(30px, 5vw, 54px); }
+    .section-head h2 { font-size: clamp(1.8rem, 4.2vw, 2.9rem); text-wrap: balance; }
+    .section-head p { color: var(--muted); font-size: 1.05rem; margin-bottom: 0; }
+
+    .split { display: grid; gap: clamp(30px, 5vw, 60px); align-items: center; }
+    @media (min-width: 880px) { .split { grid-template-columns: 1.04fr 1fr; } }
+
+    figure.photo { margin: 0; }
+    figure.photo .ph {
+      border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
+      background: var(--line);
+    }
+    figure.photo img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; transition: transform .8s ease; }
+    figure.photo:hover img { transform: scale(1.03); }
+    figure.photo figcaption { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+    figure.photo figcaption a { text-decoration: underline dotted; text-underline-offset: 3px; }
+
+    .reality-copy h2 { font-size: clamp(1.8rem, 4vw, 2.7rem); text-wrap: balance; }
+    .reality-copy p { color: #33475e; }
+    .pull-quote {
+      margin: 28px 0; padding: 20px 24px;
+      border-left: 4px solid var(--teal);
+      background: linear-gradient(90deg, #e8f5fd, transparent 85%);
+      border-radius: 0 14px 14px 0;
+      font-family: var(--serif); font-style: italic; font-size: 1.18rem; line-height: 1.45; color: var(--navy-2);
+    }
+
+    /* Impact cards */
+    .impact-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+    .impact-card {
+      background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 24px 22px; box-shadow: 0 1px 0 rgba(16, 35, 58, .03);
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .impact-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: #c7dded; }
+    .impact-card .amount { font-family: var(--serif); font-size: 2rem; font-weight: 700; color: var(--teal); line-height: 1; }
+    .impact-card .what { font-weight: 600; margin: 10px 0 4px; }
+    .impact-card .desc { font-size: 14.5px; color: var(--muted); margin: 0; }
+    .impact-note { font-size: 13.5px; color: var(--muted); margin-top: 16px; }
+
+    /* Banner */
+    .banner {
+      position: relative; isolation: isolate; overflow: hidden;
+      min-height: clamp(260px, 38vw, 400px);
+      display: grid; place-items: center; text-align: center;
+      color: #fff; margin: 0;
+    }
+    .banner img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
+    .banner::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(7, 26, 46, .55); }
+    .banner .inner { padding: 48px 20px; }
+    .banner h2 { font-size: clamp(1.7rem, 4.4vw, 2.8rem); margin-bottom: .3em; text-shadow: 0 2px 30px rgba(0, 0, 0, .35); }
+    .banner p { margin: 0; color: rgba(255, 255, 255, .9); font-size: 1.02rem; }
+
+    /* ---------- Crypto ---------- */
+    .crypto {
+      position: relative; overflow: hidden;
+      color: #fff;
+      background:
+        radial-gradient(900px 500px at 85% -10%, rgba(56, 189, 248, .22), transparent 60%),
+        radial-gradient(700px 400px at -10% 110%, rgba(14, 165, 233, .16), transparent 60%),
+        var(--navy);
+    }
+    .crypto .section-head p { color: rgba(255, 255, 255, .72); }
+    .crypto .eyebrow { color: var(--sky); }
+    .coin-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+    @media (min-width: 780px) { .coin-grid { grid-template-columns: 1fr 1fr; } }
+    .coin-card {
+      background: rgba(255, 255, 255, .045);
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: var(--radius);
+      padding: 22px;
+      transition: border-color .2s ease, background .2s ease;
+    }
+    .coin-card:hover { border-color: rgba(56, 189, 248, .45); background: rgba(255, 255, 255, .07); }
+    .coin-top { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .coin-icon {
+      display: grid; place-items: center; width: 46px; height: 46px; flex: none;
+      border-radius: 14px; font-size: 22px; font-weight: 700;
+      color: var(--navy); background: linear-gradient(135deg, #fff, #cfeaff);
+      font-family: var(--serif);
+    }
+    .coin-top h3 { font-size: 1.12rem; margin: 0; font-family: var(--sans); font-weight: 700; }
+    .coin-top .network { margin: 0; font-size: 12.5px; color: rgba(255, 255, 255, .6); letter-spacing: .02em; }
+    .soon-badge {
+      margin-left: auto; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--amber); border: 1px solid rgba(245, 165, 36, .45); border-radius: 999px; padding: 5px 10px;
+      background: rgba(245, 165, 36, .08); white-space: nowrap;
+    }
+    .addr-row {
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(0, 0, 0, .25); border: 1px solid rgba(255, 255, 255, .09);
+      border-radius: 12px; padding: 10px 10px 10px 14px;
+    }
+    .addr {
+      font-family: var(--mono); font-size: 13px; color: #d9ecff;
+      overflow-wrap: anywhere; flex: 1; user-select: all;
+    }
+    .copy-btn {
+      flex: none; cursor: pointer; border: 1px solid rgba(255, 255, 255, .18);
+      background: rgba(255, 255, 255, .08); color: #fff;
+      font: 600 12.5px/1 var(--sans); padding: 9px 13px; border-radius: 9px;
+      transition: background .15s ease, border-color .15s ease;
+    }
+    .copy-btn:hover:not(:disabled) { background: rgba(255, 255, 255, .18); border-color: rgba(255, 255, 255, .35); }
+    .copy-btn:disabled { opacity: .45; cursor: not-allowed; }
+    .copy-btn.copied { background: rgba(74, 222, 128, .18); border-color: rgba(74, 222, 128, .5); color: #b7ffce; }
+    .addr-row.is-pending .addr { color: rgba(255, 255, 255, .45); }
+
+    .notice {
+      display: flex; gap: 12px; align-items: flex-start;
+      margin-top: 22px; padding: 16px 18px; border-radius: 14px;
+      font-size: 14px; line-height: 1.55;
+      color: #ffe9c2; background: rgba(245, 165, 36, .09);
+      border: 1px solid rgba(245, 165, 36, .3);
+    }
+    .notice .ico { flex: none; font-size: 18px; line-height: 1.3; }
+
+    /* ---------- Help / share ---------- */
+    .help-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+    .help-card {
+      background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 24px; transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .help-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .help-card .emoji { font-size: 26px; display: block; margin-bottom: 12px; }
+    .help-card h3 { font-family: var(--sans); font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+    .help-card p { font-size: 14.5px; color: var(--muted); margin: 0; }
+
+    .share-box {
+      margin-top: clamp(36px, 6vw, 64px);
+      background: var(--white); border: 1px solid var(--line); border-radius: 24px;
+      padding: clamp(26px, 5vw, 48px); box-shadow: var(--shadow);
+    }
+    .share-box h2 { font-size: clamp(1.6rem, 3.6vw, 2.3rem); }
+    .share-box > p { color: var(--muted); max-width: 60ch; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 22px; }
+    .tag {
+      display: inline-block; padding: 7px 13px; border-radius: 999px;
+      font-size: 13.5px; font-weight: 600; color: #0b5c86;
+      background: #e5f5fe; border: 1px solid #c4e8fb;
+      text-decoration: none; transition: background .15s ease;
+    }
+    .tag:hover { background: #d0eefd; }
+    .mention-row { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; font-size: 15px; margin-bottom: 22px; color: var(--muted); }
+    .mention { font-weight: 700; color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--sky); }
+    .mention:hover { color: var(--teal); }
+    .share-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+    .share-buttons .btn svg { width: 17px; height: 17px; fill: currentColor; }
+    .btn--x { background: #000; color: #fff; }
+    .btn--x:hover { background: #1d1d1d; }
+
+    /* ---------- Footer ---------- */
+    .site-footer { background: var(--navy); color: rgba(255, 255, 255, .75); padding: 56px 0 36px; font-size: 14.5px; }
+    .footer-top { display: flex; flex-wrap: wrap; gap: 26px; justify-content: space-between; align-items: flex-start; margin-bottom: 36px; }
+    .footer-brand { max-width: 340px; }
+    .footer-brand .brand { color: #fff; margin-bottom: 10px; }
+    .footer-brand p { margin: 0; color: rgba(255, 255, 255, .6); font-size: 14px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .footer-links a {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: #fff; text-decoration: none; font-weight: 600; font-size: 14px;
+      border: 1px solid rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .05);
+      padding: 10px 16px; border-radius: 999px; transition: background .15s ease;
+    }
+    .footer-links a:hover { background: rgba(255, 255, 255, .14); }
+    .credits { border-top: 1px solid rgba(255, 255, 255, .1); padding-top: 22px; font-size: 12.5px; color: rgba(255, 255, 255, .45); line-height: 1.7; }
+    .credits a { color: rgba(255, 255, 255, .65); text-decoration: underline dotted; text-underline-offset: 3px; }
+    .credits p { margin: 0 0 6px; }
+
+    /* ---------- Reveal animation ---------- */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .views-pill .dot { animation: none; }
+      figure.photo img { transition: none; }
+    }
+
+    @media (max-width: 560px) {
+      .views-pill { padding: 7px 11px; font-size: 12.5px; }
+      .header-actions .btn--donate-header { display: none; }
+      .hero { min-height: 88svh; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="dropincome home">
+      <span class="drop" aria-hidden="true">💧</span>
+      <span>dropincome</span>
+    </a>
+    <div class="header-actions">
+      <span class="views-pill" title="Page views">
+        <span class="dot" aria-hidden="true"></span>
+        <span aria-hidden="true">👁</span>
+        <span id="views">···</span>
+      </span>
+      <a class="btn btn--amber btn--small btn--donate-header" href="#donate">Donate</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__media">
+        <img
+          src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Hurricane_Sandy_Flooding_Avenue_C_2012.JPG/1920px-Hurricane_Sandy_Flooding_Avenue_C_2012.JPG"
+          alt="A flooded street with cars half under water after a storm"
+          fetchpriority="high">
+      </div>
+      <div class="hero__inner">
+        <h1 id="hero-title">When the water rises, we rise together.</h1>
+        <p class="lede">
+          dropincome turns donations into direct help for families hit by
+          floods, poverty and displacement. No borders. No waiting for permission.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn--amber" href="#donate">Donate crypto <span aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="#share">Share the mission</a>
+        </div>
+        <div class="coins-line" aria-label="Accepted coins">
+          <span>Accepted: <b>BTC</b> · <b>ETH</b> · <b>USDT</b></span>
+          <span>Everyone can help, even without money</span>
+        </div>
+      </div>
+      <div class="wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 90" preserveAspectRatio="none" focusable="false">
+          <path d="M0,58 C240,96 480,12 720,40 C960,68 1200,18 1440,48 L1440,90 L0,90 Z" fill="#f6f9fc"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ================= THE REALITY ================= -->
+    <section class="section" id="reality" aria-labelledby="reality-title">
+      <div class="container split">
+        <figure class="photo reveal">
+          <div class="ph">
+            <img
+              src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Children_in_a_village%2C_Sindh%2C_Pakistan%2C_April_2012_%288405077775%29.jpg/1280px-Children_in_a_village%2C_Sindh%2C_Pakistan%2C_April_2012_%288405077775%29.jpg"
+              alt="Children standing in a village affected by flooding in Sindh, Pakistan"
+              loading="lazy">
+          </div>
+          <figcaption>
+            Children in a flood-affected village, Sindh, Pakistan.
+            Photo: <a href="https://commons.wikimedia.org/wiki/File:Children_in_a_village,_Sindh,_Pakistan,_April_2012_(8405077775).jpg" target="_blank" rel="noopener">DFID / Wikimedia Commons</a> (CC BY-SA).
+          </figcaption>
+        </figure>
+
+        <div class="reality-copy reveal" id="reality-copy">
+          <span class="eyebrow">The reality</span>
+          <h2 id="reality-title">The water takes everything. The world moves on. The need stays.</h2>
+          <p>
+            A family that had almost nothing can lose <em>everything</em> in one night:
+            the home, the food, the medicine, the schoolbooks, the photos.
+          </p>
+          <p>
+            And when the water goes down, the cameras leave. The muddy walls, the broken
+            roof and the empty stomach remain.
+          </p>
+          <div class="pull-quote">
+            A mother does not need our tears. She needs a dry place for her children tonight.
+          </div>
+          <p>
+            There are also so many people who want to help but have no money to give.
+            <strong>dropincome exists for both of them.</strong>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= IMPACT ================= -->
+    <section class="section" id="impact" style="padding-top:0" aria-labelledby="impact-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Every coin matters</span>
+          <h2 id="impact-title">Small is not nothing. Small is everything when you have nothing.</h2>
+          <p>Examples of how donations can be turned into help on the ground.</p>
+        </div>
+        <div class="impact-grid">
+          <div class="impact-card reveal">
+            <div class="amount">~$1</div>
+            <p class="what">A hot meal</p>
+            <p class="desc">For someone who lost everything.</p>
+          </div>
+          <div class="impact-card reveal">
+            <div class="amount">~$5</div>
+            <p class="what">Clean water</p>
+            <p class="desc">Drinking water for a family.</p>
+          </div>
+          <div class="impact-card reveal">
+            <div class="amount">~$10</div>
+            <p class="what">Medicine</p>
+            <p class="desc">First aid or medicine for a child.</p>
+          </div>
+          <div class="impact-card reveal">
+            <div class="amount">~$25</div>
+            <p class="what">A safe night</p>
+            <p class="desc">Blankets, dry clothes, shelter.</p>
+          </div>
+          <div class="impact-card reveal">
+            <div class="amount">~$50</div>
+            <p class="what">Rebuilding</p>
+            <p class="desc">Materials for a damaged home.</p>
+          </div>
+        </div>
+        <p class="impact-note">Amounts are examples of how funds may be used. Every donation, however small, is passed forward.</p>
+      </div>
+    </section>
+
+    <!-- ================= BANNER ================= -->
+    <figure class="banner" aria-label="Flooded landscape">
+      <img
+        src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Flooded_haor.jpg/1280px-Flooded_haor.jpg"
+        alt="Vast flooded fields under a wide sky"
+        loading="lazy">
+      <div class="inner">
+        <h2>One shared link can mean one more family reached.</h2>
+        <p>Speak about the people the water forgot.</p>
+      </div>
+    </figure>
+
+    <!-- ================= DONATE ================= -->
+    <section class="section crypto" id="donate" aria-labelledby="donate-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Donate</span>
+          <h2 id="donate-title">Send help in seconds.</h2>
+          <p>Crypto donations reach us from anywhere in the world, at any hour, without banks in between.</p>
+        </div>
+
+        <div class="coin-grid">
+          <article class="coin-card reveal">
+            <div class="coin-top">
+              <span class="coin-icon" aria-hidden="true">₿</span>
+              <div>
+                <h3>Bitcoin</h3>
+                <p class="network">Bitcoin network (BTC)</p>
+              </div>
+              <span class="soon-badge" hidden>Address soon</span>
+            </div>
+            <div class="addr-row">
+              <code class="addr">&lt;YOUR_BTC_ADDRESS&gt;</code>
+              <button class="copy-btn" type="button" aria-label="Copy Bitcoin address">Copy</button>
+            </div>
+          </article>
+
+          <article class="coin-card reveal">
+            <div class="coin-top">
+              <span class="coin-icon" aria-hidden="true">Ξ</span>
+              <div>
+                <h3>Ethereum</h3>
+                <p class="network">Ethereum network (ETH)</p>
+              </div>
+              <span class="soon-badge" hidden>Address soon</span>
+            </div>
+            <div class="addr-row">
+              <code class="addr">&lt;YOUR_ETH_ADDRESS&gt;</code>
+              <button class="copy-btn" type="button" aria-label="Copy Ethereum address">Copy</button>
+            </div>
+          </article>
+
+          <article class="coin-card reveal">
+            <div class="coin-top">
+              <span class="coin-icon" aria-hidden="true">₮</span>
+              <div>
+                <h3>Tether</h3>
+                <p class="network">USDT · TRC-20 (Tron)</p>
+              </div>
+              <span class="soon-badge" hidden>Address soon</span>
+            </div>
+            <div class="addr-row">
+              <code class="addr">&lt;YOUR_USDT_TRC20_ADDRESS&gt;</code>
+              <button class="copy-btn" type="button" aria-label="Copy USDT TRC-20 address">Copy</button>
+            </div>
+          </article>
+
+          <article class="coin-card reveal">
+            <div class="coin-top">
+              <span class="coin-icon" aria-hidden="true">₮</span>
+              <div>
+                <h3>Tether</h3>
+                <p class="network">USDT · ERC-20 (Ethereum)</p>
+              </div>
+              <span class="soon-badge" hidden>Address soon</span>
+            </div>
+            <div class="addr-row">
+              <code class="addr">&lt;YOUR_USDT_ERC20_ADDRESS&gt;</code>
+              <button class="copy-btn" type="button" aria-label="Copy USDT ERC-20 address">Copy</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="notice reveal" role="note">
+          <span class="ico" aria-hidden="true">⚠️</span>
+          <span>
+            <strong>Double-check the address before sending.</strong> Crypto transfers cannot be
+            reversed. Only trust the addresses shown on this page and on
+            <a href="https://github.com/dropincome" target="_blank" rel="noopener" style="color:#ffd28a">github.com/dropincome</a>.
+            Never trust an address someone sends you in a DM.
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HELP WITHOUT MONEY ================= -->
+    <section class="section" id="help" aria-labelledby="help-title">
+      <div class="container split">
+        <div class="reveal">
+          <span class="eyebrow">No money needed</span>
+          <h2 id="help-title" style="font-size:clamp(1.8rem,4vw,2.7rem)">No money? You can still help.</h2>
+          <p style="color:var(--muted)">
+            We know many people cannot donate. That is okay.
+            <strong>Kindness is not only money.</strong>
+          </p>
+          <div class="help-grid" style="grid-template-columns:1fr 1fr">
+            <div class="help-card">
+              <span class="emoji" aria-hidden="true">⭐</span>
+              <h3>Star</h3>
+              <p>Star our repos so more people find them.</p>
+            </div>
+            <div class="help-card">
+              <span class="emoji" aria-hidden="true">🔗</span>
+              <h3>Share</h3>
+              <p>Send this page to someone who can help.</p>
+            </div>
+            <div class="help-card">
+              <span class="emoji" aria-hidden="true">🧑‍💻</span>
+              <h3>Contribute</h3>
+              <p>Code, docs, translations, design.</p>
+            </div>
+            <div class="help-card">
+              <span class="emoji" aria-hidden="true">🗣️</span>
+              <h3>Speak</h3>
+              <p>Talk about the people the water forgot.</p>
+            </div>
+          </div>
+        </div>
+
+        <figure class="photo reveal">
+          <div class="ph">
+            <img
+              src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Humanitarian_Aid_in_Congo_Water.jpeg/1280px-Humanitarian_Aid_in_Congo_Water.jpeg"
+              alt="People receiving clean water during a humanitarian aid operation"
+              loading="lazy">
+          </div>
+          <figcaption>
+            Humanitarian aid workers delivering clean water.
+            Photo: <a href="https://commons.wikimedia.org/wiki/File:Humanitarian_Aid_in_Congo_Water.jpeg" target="_blank" rel="noopener">Julien Harneis / Wikimedia Commons</a> (CC BY-SA).
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================= SHARE ================= -->
+    <section class="section" id="share" style="padding-top:0" aria-labelledby="share-title">
+      <div class="container">
+        <div class="share-box reveal">
+          <span class="eyebrow">Reach</span>
+          <h2 id="share-title">Help us reach more people.</h2>
+          <p>
+            A post costs nothing and can reach thousands. Use our hashtags and tag us,
+            so we can see your post and boost it.
+          </p>
+
+          <div class="tag-row" aria-label="Hashtags">
+            <a class="tag" href="https://x.com/hashtag/FloodRelief" target="_blank" rel="noopener">#FloodRelief</a>
+            <a class="tag" href="https://x.com/hashtag/DropIncome" target="_blank" rel="noopener">#DropIncome</a>
+            <a class="tag" href="https://x.com/hashtag/CryptoDonation" target="_blank" rel="noopener">#CryptoDonation</a>
+            <a class="tag" href="https://x.com/hashtag/HelpEachOther" target="_blank" rel="noopener">#HelpEachOther</a>
+            <a class="tag" href="https://x.com/hashtag/Web3ForGood" target="_blank" rel="noopener">#Web3ForGood</a>
+          </div>
+
+          <p class="mention-row">
+            Tag us:
+            <a class="mention" href="https://x.com/onionvuln" target="_blank" rel="noopener">@onionvuln</a> on X ·
+            <a class="mention" href="https://github.com/dropincome" target="_blank" rel="noopener">@dropincome</a> on GitHub
+          </p>
+
+          <div class="share-buttons">
+            <a class="btn btn--x"
+               href="https://x.com/intent/post?text=When%20the%20water%20rises%2C%20we%20rise%20together.%20%F0%9F%92%A7%20Help%20flood%20survivors%20with%20%40dropincome%3A%20BTC%20%C2%B7%20ETH%20%C2%B7%20USDT%20donations.&hashtags=FloodRelief,DropIncome,CryptoDonation,Web3ForGood&via=onionvuln&url=https%3A%2F%2Fdropincome.github.io%2Fwebsite%2F"
+               target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.2h3.7l-8.1 9.2 9.5 12.6h-7.4l-5.8-7.6-6.7 7.6H.4l8.6-9.9L-.1 1.2h7.6l5.3 6.9 6.1-6.9Zm-1.3 19.6h2L6.5 3.2h-2.2l13.3 17.6Z"/></svg>
+              Post on X
+            </a>
+            <a class="btn btn--dark" href="https://github.com/dropincome" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.8 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></svg>
+              GitHub
+            </a>
+            <button class="btn btn--ghost" type="button" id="copy-link" style="color:var(--ink);border-color:var(--line);background:#fff">
+              <span aria-hidden="true">🔗</span> Copy link
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="#top">
+            <span class="drop" aria-hidden="true">💧</span>
+            <span>dropincome</span>
+          </a>
+          <p>When the water rises, we rise together. Help for people hit by floods, poverty and displacement.</p>
+        </div>
+        <div class="footer-links">
+          <a href="https://x.com/onionvuln" target="_blank" rel="noopener">𝕏 @onionvuln</a>
+          <a href="https://github.com/dropincome" target="_blank" rel="noopener">GitHub @dropincome</a>
+          <a href="https://github.com/dropincome/donate" target="_blank" rel="noopener">Donate README</a>
+        </div>
+      </div>
+      <div class="credits">
+        <p>Photography via Wikimedia Commons:
+          flooded street by <a href="https://commons.wikimedia.org/wiki/File:Hurricane_Sandy_Flooding_Avenue_C_2012.JPG" target="_blank" rel="noopener">David Shankbone</a> (CC BY) ·
+          flooded haor by <a href="https://commons.wikimedia.org/wiki/File:Flooded_haor.jpg" target="_blank" rel="noopener">Balaram Mahalder</a> (CC BY-SA) ·
+          children in Sindh by <a href="https://commons.wikimedia.org/wiki/File:Children_in_a_village,_Sindh,_Pakistan,_April_2012_(8405077775).jpg" target="_blank" rel="noopener">DFID</a> (CC BY-SA) ·
+          clean water by <a href="https://commons.wikimedia.org/wiki/File:Humanitarian_Aid_in_Congo_Water.jpeg" target="_blank" rel="noopener">Julien Harneis</a> (CC BY-SA).
+        </p>
+        <p>dropincome raises funds for people affected by floods, poverty and displacement. Crypto donations are voluntary and non-refundable.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ---------- View counter (visible to every visitor) ----------
+    (function () {
+      var counter = document.getElementById('views');
+      if (!counter) return;
+      fetch('https://abacus.jasoncameron.dev/hit/dropincome/website', { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error('counter'); return r.json(); })
+        .then(function (data) {
+          var n = Number(data.value) || 0;
+          counter.textContent = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(n);
+          counter.title = n.toLocaleString('en') + ' page views';
+          counter.setAttribute('aria-label', n.toLocaleString('en') + ' page views');
+        })
+        .catch(function () {
+          counter.textContent = 'live';
+        });
+    })();
+
+    // ---------- Copy buttons for wallet addresses ----------
+    document.querySelectorAll('.addr-row').forEach(function (row) {
+      var code = row.querySelector('.addr');
+      var btn = row.querySelector('.copy-btn');
+      var card = row.closest('.coin-card');
+      var badge = card ? card.querySelector('.soon-badge') : null;
+      var addr = code ? code.textContent.trim() : '';
+
+      if (!addr || addr.indexOf('YOUR_') !== -1 || addr.charAt(0) === '<') {
+        row.classList.add('is-pending');
+        if (btn) { btn.disabled = true; btn.textContent = 'Soon'; }
+        if (badge) badge.hidden = false;
+        return;
+      }
+
+      if (btn) {
+        btn.addEventListener('click', function () {
+          function done() {
+            btn.textContent = 'Copied ✓';
+            btn.classList.add('copied');
+            setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+          }
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(addr).then(done).catch(function () { window.prompt('Copy this address:', addr); });
+          } else {
+            window.prompt('Copy this address:', addr);
+          }
+        });
+      }
+    });
+
+    // ---------- Copy page link ----------
+    var linkBtn = document.getElementById('copy-link');
+    if (linkBtn) {
+      linkBtn.addEventListener('click', function () {
+        var url = window.location.href.split('#')[0];
+        var label = linkBtn.innerHTML;
+        function done() {
+          linkBtn.textContent = 'Link copied ✓';
+          setTimeout(function () { linkBtn.innerHTML = label; }, 2000);
+        }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(url).then(done).catch(function () { window.prompt('Copy this link:', url); });
+        } else {
+          window.prompt('Copy this link:', url);
+        }
+      });
+    }
+
+    // ---------- Reveal on scroll ----------
+    (function () {
+      var items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('in'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      items.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+</body>
+</html>
