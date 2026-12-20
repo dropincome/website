@@ -681,6 +681,9 @@
             <button class="btn btn--ghost" type="button" id="copy-link" style="color:var(--ink);border-color:var(--line);background:#fff">
               <span aria-hidden="true">🔗</span> Copy link
             </button>
+            <button class="btn btn--ghost" type="button" id="share-native" style="color:var(--ink);border-color:var(--line);background:#fff" hidden>
+              <span aria-hidden="true">📤</span> Share
+            </button>
           </div>
         </div>
       </div>
@@ -782,6 +785,20 @@
         }
       });
     }
+
+    // ---------- Native share (mobile) ----------
+    (function () {
+      var btn = document.getElementById('share-native');
+      if (!btn || !navigator.share) return;
+      btn.hidden = false;
+      btn.addEventListener('click', function () {
+        navigator.share({
+          title: 'dropincome · Help flood survivors',
+          text: 'When the water rises, we rise together. Help flood survivors with BTC, ETH or USDT. #FloodRelief #DropIncome',
+          url: 'https://dropincome.github.io/website/'
+        }).catch(function () {});
+      });
+    })();
 
     // ---------- Reveal on scroll ----------
     (function () {
