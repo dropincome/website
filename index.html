@@ -183,6 +183,9 @@
       border-radius: 0 14px 14px 0;
       font-family: var(--serif); font-style: italic; font-size: 1.18rem; line-height: 1.45; color: var(--navy-2);
     }
+    .country-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 24px; }
+    .country-label { width: 100%; font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .country { font-size: 13.5px; font-weight: 600; color: var(--navy-2); background: #e9f4fb; border: 1px solid #d3e9f7; padding: 6px 12px; border-radius: 999px; }
 
     /* Impact cards */
     .impact-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
@@ -400,13 +403,13 @@
         <figure class="photo reveal">
           <div class="ph">
             <img
-              src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Children_in_a_village%2C_Sindh%2C_Pakistan%2C_April_2012_%288405077775%29.jpg/1280px-Children_in_a_village%2C_Sindh%2C_Pakistan%2C_April_2012_%288405077775%29.jpg"
-              alt="Children standing in a village affected by flooding in Sindh, Pakistan"
+              src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Flooded_Bihar.JPG/1280px-Flooded_Bihar.JPG"
+              alt="A village in Bihar, India, surrounded by flood water"
               loading="lazy">
           </div>
           <figcaption>
-            Children in a flood-affected village, Sindh, Pakistan.
-            Photo: <a href="https://commons.wikimedia.org/wiki/File:Children_in_a_village,_Sindh,_Pakistan,_April_2012_(8405077775).jpg" target="_blank" rel="noopener">DFID / Wikimedia Commons</a> (CC BY-SA).
+            A flood-affected village in Bihar, India.
+            Photo: <a href="https://commons.wikimedia.org/wiki/File:Flooded_Bihar.JPG" target="_blank" rel="noopener">Manoj nav / Wikimedia Commons</a> (CC BY).
           </figcaption>
         </figure>
 
@@ -428,6 +431,18 @@
             There are also so many people who want to help but have no money to give.
             <strong>dropincome exists for both of them.</strong>
           </p>
+          <div class="country-row" aria-label="Countries where floods hit hardest">
+            <span class="country-label">Where the water hurts most</span>
+            <span class="country">India</span>
+            <span class="country">Bangladesh</span>
+            <span class="country">Nepal</span>
+            <span class="country">Philippines</span>
+            <span class="country">Nigeria</span>
+            <span class="country">DR Congo</span>
+            <span class="country">Indonesia</span>
+            <span class="country">Mozambique</span>
+            <span class="country">Haiti</span>
+          </div>
         </div>
       </div>
     </section>
@@ -681,7 +696,7 @@
         <p>Photography via Wikimedia Commons:
           flooded street by <a href="https://commons.wikimedia.org/wiki/File:Hurricane_Sandy_Flooding_Avenue_C_2012.JPG" target="_blank" rel="noopener">David Shankbone</a> (CC BY) ·
           flooded haor by <a href="https://commons.wikimedia.org/wiki/File:Flooded_haor.jpg" target="_blank" rel="noopener">Balaram Mahalder</a> (CC BY-SA) ·
-          children in Sindh by <a href="https://commons.wikimedia.org/wiki/File:Children_in_a_village,_Sindh,_Pakistan,_April_2012_(8405077775).jpg" target="_blank" rel="noopener">DFID</a> (CC BY-SA) ·
+          flooded Bihar by <a href="https://commons.wikimedia.org/wiki/File:Flooded_Bihar.JPG" target="_blank" rel="noopener">Manoj nav</a> (CC BY) ·
           clean water by <a href="https://commons.wikimedia.org/wiki/File:Humanitarian_Aid_in_Congo_Water.jpeg" target="_blank" rel="noopener">Julien Harneis</a> (CC BY-SA).
         </p>
         <p>dropincome raises funds for people affected by floods, poverty and displacement. Crypto donations are voluntary and non-refundable.</p>
